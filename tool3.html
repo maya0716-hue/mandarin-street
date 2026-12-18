@@ -1,0 +1,662 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>華語上街去｜Mandarin Street</title>
+<style>
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #fff8e9;
+    color: #18365a;
+    font: 16px/1.65 system-ui, "Noto Sans TC", sans-serif
+}
+
+main {
+    width: min(1140px, 94%);
+    margin: auto
+}
+
+header,
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+header {
+    padding: 19px 0
+}
+
+a {
+    text-decoration: none;
+    color: inherit
+}
+
+header a {
+    font-weight: 950;
+    font-size: 23px;
+    letter-spacing: 1px
+}
+
+header b {
+    background: #db4932;
+    color: white;
+    border-radius: 8px;
+    padding: 4px 9px
+}
+
+small {
+    font: bold 12px/1.6 monospace;
+    letter-spacing: 1.6px
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0 0 9px
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.35;
+    margin: 6px 0
+}
+
+h2 {
+    font-size: 23px
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: #153e77;
+    color: white;
+    padding: 34px;
+    border-radius: 18px 18px 0 0
+}
+
+.hero small {
+    color: #ffe08a
+}
+
+.hero:before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 12px;
+    background: repeating-linear-gradient(90deg, #fc6848 0 31px, #fff9dd 31px 62px)
+}
+
+svg {
+    width: 32%;
+    max-width: 295px;
+    position: absolute;
+    right: 3%;
+    bottom: 0
+}
+
+.paper,
+article,
+.tile,
+details {
+    background: #fffefa;
+    border: 1.5px solid #244265;
+    border-radius: 16px;
+    padding: 21px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 0 #193e6322
+}
+
+.paper {
+    border-radius: 0 0 16px 16px
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 306px), 1fr));
+    gap: 16px;
+    margin: 15px 0 30px
+}
+
+.tile {
+    margin: 0;
+    position: relative;
+    transition: .2s;
+    overflow: hidden
+}
+
+.tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 0 #193e63
+}
+
+.tile p {
+    font-size: 15px;
+    color: #455d79;
+    margin: 0
+}
+
+.tile h3 {
+    font-size: 21px;
+    margin-top: 10px
+}
+
+.tile i {
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffde90;
+    width: 49px;
+    height: 49px;
+    font: normal 25px system-ui
+}
+
+.tile:nth-child(3n+2) i {
+    background: #d3e6ff
+}
+
+.tile:nth-child(3n) i {
+    background: #c4e9ce
+}
+
+.tile small {
+    color: #53687e
+}
+
+button,
+input,
+select,
+textarea,
+.btn {
+    font: inherit;
+    color: inherit;
+    border: 1px solid #b9c4cf;
+    border-radius: 9px;
+    background: white;
+    max-width: 100%;
+    padding: 9px 13px
+}
+
+button,
+.btn {
+    cursor: pointer;
+    font-weight: 700;
+    color: white;
+    background: #194b88;
+    display: inline-block;
+    border: 0
+}
+
+button:hover,
+.btn:hover {
+    filter: brightness(.91)
+}
+
+.muted {
+    background: #e8effa;
+    color: #193e63
+}
+
+.red {
+    background: #cb402a
+}
+
+textarea,
+input {
+    width: 100%;
+    display: block;
+    margin: 7px 0 13px;
+    resize: vertical
+}
+
+label,
+summary {
+    font-weight: 700;
+    cursor: pointer
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px
+}
+
+.info,
+footer {
+    font-size: 14px;
+    color: #54647b
+}
+
+footer {
+    padding: 12px 0 36px
+}
+
+.sheet {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 2;
+    padding: 18px 0;
+    font-size: 18px
+}
+
+.sheet+.sheet {
+    border-top: 2px dashed #abb9cb
+}
+
+.box {
+    background: #fff2cf;
+    padding: 16px;
+    margin: 15px 0;
+    border-radius: 12px
+}
+
+.box button,
+.box select {
+    margin: 4px
+}
+
+#out:empty,
+[hidden] {
+    display: none !important
+}
+
+#out {
+    border-top: 7px solid #e34c2f;
+    scroll-margin-top: 14px
+}
+
+#feedback {
+    white-space: pre-wrap;
+    color: #104c63;
+    font-weight: bold;
+    margin-top: 12px
+}
+
+canvas {
+    width: min(100%, 520px);
+    display: block;
+    margin: 10px auto
+}
+
+.map {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin: 12px 0
+}
+
+.map b {
+    border: 1px solid #23456c;
+    border-radius: 9px;
+    background: #f0f7ff;
+    text-align: center;
+    padding: 16px 2px
+}
+
+.map .start {
+    background: #ffe58a
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #fb7936
+}
+
+.answer {
+    background: #e8f3eb;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 14px;
+    white-space: pre-wrap
+}
+
+@media(max-width:820px) {
+
+    svg,
+    header small {
+        display: none
+    }
+
+    .paper,
+    article,
+    .tile,
+    .hero {
+        padding: 16px
+    }
+
+    .hero {
+        padding-top: 28px
+    }
+
+    button,
+    select,
+    .btn {
+        padding: 9px 10px
+    }
+
+    header a {
+        font-size: 20px
+    }
+
+    .box {
+        padding: 10px
+    }
+
+    .sheet {
+        font-size: 16px
+    }
+}
+
+@media print {
+    body {
+        background: white
+    }
+
+    main {
+        width: 100%
+    }
+
+    main>*:not(#out),
+    #out>*:not(.sheet) {
+        display: none !important
+    }
+
+    #out {
+        border: none;
+        box-shadow: none;
+        padding: 0
+    }
+
+    .sheet+.sheet {
+        break-before: page;
+        border: none
+    }
+
+    .map {
+        break-inside: avoid
+    }
+
+    .map b {
+        padding: 9px
+    }
+}
+</style>
+<main><header><a id="home" href="#"><b>街</b> 華語上街去 <small>MANDARIN STREET</small></a><button id="reset" class="muted">清空課文</button></header>
+<div class="hero"><small id="eyebrow">TAIWAN　/　生活華語練習街</small><h1 id="headline">今天，帶華語上街去。</h1><div id="desc">讀懂菜單、找到路、搭對車。從一篇課文開始備課。</div>
+<svg viewBox="0 0 330 177" aria-hidden="true"><circle cx="256" cy="66" r="46" fill="#ffce6d"/><path fill="#a9cffa" d="M0 170V88h38V47h49v54h36V70h48v90h50V91h69v79Z"/><g stroke="#13355e" stroke-width="3"><rect x="48" y="47" width="147" height="123" rx="5" fill="#ffebbb"/><rect x="63" y="106" width="65" height="45" fill="#97d9dd"/><path d="M96 106v45M138 170v-64h42v64" fill="#649ebd"/><path d="M42 93l12-30h135l12 30z" fill="#ec5c43"/><path d="M76 65l-6 27m39-27l-2 27m35-27l3 27m28-27l7 27" stroke="#fff4d4" stroke-width="16"/><rect x="78" y="22" width="89" height="36" rx="6" fill="#fff"/><text x="122" y="47" text-anchor="middle" stroke="none" fill="#173a68" font-size="20" font-weight="bold">商 店</text><rect x="205" y="101" width="115" height="58" rx="12" fill="#ffad59"/><path d="M215 112h93v25h-93z" fill="#d1f3fb"/><path d="M243 112v25m31-25v25"/><circle cx="227" cy="160" r="11" fill="#26436d"/><circle cx="296" cy="160" r="11" fill="#26436d"/></g></svg></div>
+<div class="paper"><div class="row"><label for="text">共用課文</label><select id="level" aria-label="程度"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+<textarea id="text" rows="3" maxlength="5000" placeholder="貼上老師提供的測試文本"></textarea>
+<div class="row"><div class="left"><select id="scene" aria-label="示範情境"><option>早餐店</option><option>火車站</option><option>失物招領</option></select><button class="muted" id="load">載入示範</button></div><button id="apply" class="red">開始備課 ↓</button></div></div>
+<div id="panel"></div><article id="out" aria-live="polite"></article>
+<footer>匿名備課空間　·　同分頁暫存課文與程度。請勿輸入個資。<span id="cloud"></span></footer></main>
+<script>
+const PAGE = 3,
+    CLOUD = "";
+const $ = k => document.getElementById(k),
+    v = k => $(k).value.trim(),
+    T = () => v('text'),
+    L = () => v('level'),
+    easy = () => L()[0] === 'A',
+    esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;'),
+    nl = '\n',
+    uniq = a => [...new Set(a)],
+    split = s => uniq(s.split(/[、，,；;\s]+/).filter(Boolean));
+const tools = [
+    ['📒', '生詞小招牌', '把生詞變成有情境、有搭配的簡報提示詞。'],
+    ['💬', '語法試衣間', '用替換、對比和情境對話規劃句型簡報。'],
+    ['🖼️', '圖卡照相館', '用照片或圖示做猜詞卡，下載兩面 PNG。'],
+    ['🔎', '詞彙查詢櫃檯', '找出詞語和例句，對照國教院等級。'],
+    ['✉️', '半張行程表', '兩份互補的行程，練習詢問與確認。'],
+    ['🧺', '量詞雜貨店', '替商品配對量詞，分辨容器、形狀和單位。'],
+    ['🧭', '街角問路社', '看九宮格街圖，沿著指示找目的地。'],
+    ['🚆', '趕車小幫手', '讀懂時刻表，區分「以前」和「以後」。'],
+    ['🍱', '午餐算一算', '讀菜單、配套餐，在預算內完成點餐。'],
+    ['🎒', '失物招領處', '從物品特徵找失主，練習「的」字結構。']
+];
+const demos = ['小安在早餐店買了一份蛋餅和一杯紅茶。蛋餅三十五元，紅茶二十元。他先付了一百元，再到門口等餐。老闆找了他四十五元。', '小雲早上八點半到火車站。她想在十點以前到臺南。售票員說，九點十分有一班快車。她買了一張車票。', '我在公園的一張椅子上看到一個藍色的背包。背包裡有一本書和一把雨傘。我把背包交給服務臺。'];
+const dict = {
+    '紅茶': '🧋',
+    '火車': '🚆',
+    '車票': '🎫',
+    '背包': '🎒',
+    '書': '📖',
+    '雨傘': '☂️',
+    '蘋果': '🍎',
+    '香蕉': '🍌',
+    '牛奶': '🥛',
+    '腳踏車': '🚲',
+    '手機': '📱',
+    '鉛筆': '✏️',
+    '便當': '🍱',
+    '麵包': '🍞',
+    '咖啡': '☕',
+    '帽子': '🧢',
+    '眼鏡': '👓',
+    '狗': '🐶',
+    '公車': '🚌'
+};
+const p = $('panel'),
+    o = $('out'),
+    url = i => PAGE < 0 ? '#' + (i || '') : (i ? 'tool' + i : 'index') + '.html';
+let n, filter = 0;
+$('home').href = url(0);
+if (CLOUD) $('cloud').innerHTML = ' <a class="btn" target="_blank" rel="noopener" href="' + esc(CLOUD) + '">AI 生活任務編輯室 ↗</a>';
+
+function save() {
+    try {
+        sessionStorage.setItem('streetLesson', JSON.stringify([$('text').value, L(), $('scene').selectedIndex]))
+    } catch {}
+}
+$('text').value = demos[0];
+try {
+    let a = JSON.parse(sessionStorage.getItem('streetLesson'));
+    if (a) {
+        $('text').value = a[0];
+        $('level').value = a[1];
+        $('scene').selectedIndex = a[2]
+    }
+} catch {}
+
+function words() {
+    let a = Intl.Segmenter ? [...new Intl.Segmenter('zh-TW', {
+        granularity: 'word'
+    }).segment(T())].filter(x => x.isWordLike).map(x => x.segment) : split(T());
+    return uniq([...Object.keys(dict).filter(k => T().includes(k)), ...a.filter(k => k.length > 1)]).slice(0, 10)
+}
+const lines = () => T().split(/(?<=[。！？])|\n+/).map(t => t.trim()).filter(Boolean),
+    field = (t, s, id = 'x', rows = 2) => '<label for="' + id + '">' + t + '</label><textarea rows="' + rows + '" id="' + id + '">' + esc(s) + '</textarea>',
+    options = a => a.map(t => '<option>' + esc(t) + '</option>').join(''),
+    pick = (t, a, id = 'x') => '<label for="' + id + '">' + t + ' </label><select id="' + id + '">' + options(a) + '</select>',
+    shuffle = a => {
+        a = a.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]]
+        }
+        return a
+    };
+
+function cards(f) {
+    filter = f;
+    p.innerHTML = '<div class="row"><h2>選一間店開始</h2><div class="left">' + ['全部 10', '備課 5', '生活任務 5'].map((s, i) => '<button class="' + (f === i ? '' : 'muted') + '" onclick="cards(' + i + ')">' + s + '</button>').join('') + '</div></div><div class="grid">' + tools.map(([ic, t, d], i) => f && f !== (i < 5 ? 1 : 2) ? '' : '<a class="tile" href="' + url(i + 1) + '"><div class="row"><i>' + ic + '</i><small>NO. ' + String(i + 1).padStart(2, '0') + '　' + (i < 5 ? '基礎' : '自創') + ' ↗</small></div><h3>' + t + '</h3><p>' + d + '</p></a>').join('') + '</div><details><summary>第一次使用？試試早餐店這堂課</summary>先選 01 挑出「蛋餅、紅茶」，再到 06 認識「一份、一杯」。最後選 09，把菜單換成當地價格，請兩位同學分別扮演店員與客人。生活任務以可編輯的題庫出題，請依課文調整。</details>'
+}
+const units = ['紅茶｜杯｜飲料裝在杯子裡', '蛋餅｜份｜以一人份餐點計算', '雨傘｜把｜用手握住傘柄', '火車票｜張｜薄而平的票券', '牛奶｜瓶｜用瓶子裝的飲品', '小說｜本｜裝訂成冊的書', '鞋子｜雙｜左右兩隻合成一組', '鉛筆｜枝、支｜長條狀文具', '汽車｜輛｜計算車輛', '香蕉｜根、條｜細長的水果'];
+
+function show() {
+    p.hidden = false;
+    document.querySelector('.paper').hidden = false;
+    n = PAGE < 0 ? Number(location.hash.slice(1)) : PAGE;
+    if (!tools[n - 1]) n = 0;
+    o.innerHTML = '';
+    $('headline').textContent = n ? tools[n - 1][1] : '今天，帶華語上街去。';
+    $('desc').textContent = n ? tools[n - 1][2] : '讀懂菜單、找到路、搭對車。從一篇課文開始備課。';
+    $('apply').textContent = n ? '依課文重填 ↓' : '開始備課 ↓';
+    if (!n) return cards(filter);
+    let a = words(),
+        s = a.join('、'),
+        f = [
+            field('生詞（用頓號分隔，可自行調整）', s) + pick('每詞例句數', ['2', '3'], 'qty'),
+            field('句型', T().includes('先') ? '先……再……' : T().includes('以前') ? '時間＋以前' : '把＋受詞＋動詞＋結果') + field('希望學生完成的任務', '向同學說明事情的經過', 'goal'),
+            field('要教的詞語', a[0] || '紅茶') + field('圖示（空白時自動配對）', '', 'icon') + '<label>也可以上傳自己的照片<input type="file" accept="image/jpeg,image/png,image/webp" id="photo"></label>',
+            field('待查詞語', s),
+            field('一行一筆，格式為時間或項目｜資訊', T() === demos[0] ? '購買地點｜早餐店\n主餐與價格｜蛋餅三十五元\n飲料與價格｜紅茶二十元\n付款金額｜一百元\n找回的錢｜四十五元' : lines().map((t, i) => '線索 ' + (i + 1) + '｜' + t).join(nl), 'x', 5),
+            field('物品｜量詞（多個答案用頓號）｜情境提示', units.slice().sort((a, b) => Number(T().includes(b.split('｜')[0])) - Number(T().includes(a.split('｜')[0]))).join(nl), 'x', 7),
+            field('依左上到右下填入九個不同地點，用頓號分開', '圖書館、早餐店、郵局、公園、車站、藥局、學校、超市、書店') + pick('路線長度', ['2 步', '3 步', '4 步'], 'steps'),
+            field('班次｜出發時間｜抵達時間（同一天）', '101｜08:15｜09:15\n103｜08:40｜09:55\n105｜09:10｜09:50\n107｜09:30｜10:05', 'x', 5) + '<div class="left"><label>出發須晚於<input id="after" type="time" value="08:30"></label><label>抵達須早於<input id="before" type="time" value="10:00"></label></div>',
+            field('品項｜價格（元）｜主餐或飲料', '蛋餅｜35｜主餐\n飯糰｜40｜主餐\n雞肉飯｜65｜主餐\n紅茶｜20｜飲料\n豆漿｜25｜飲料\n牛奶｜35｜飲料', 'x', 6) + '<label>預算（元）<input id="budget" type="number" value="70" min="1"></label>',
+            field('物品｜顏色｜發現地點｜其他特徵', '背包｜藍色｜公園｜有小熊吊飾\n背包｜藍色｜車站｜有小熊吊飾\n背包｜紅色｜公園｜有小熊吊飾\n背包｜藍色｜公園｜有星星貼紙', 'x', 5)
+        ][n - 1];
+    p.innerHTML = '<article><div class="row"><a href="' + url(0) + '">← 回到商店街</a><small>NO. ' + String(n).padStart(2, '0') + ' / 10</small></div><p class="info">' + (n > 5 ? '這是可編輯的生活情境題庫，修改後重新出題即可。' : '更換課文後，按「依課文重填」更新下方資料。') + '</p>' + f + '<p></p><button class="red" id="run">' + ['製作提示詞', '製作提示詞', '生成圖卡', '建立查核表', '產生 A、B 卷', '開始配對', '生成新路線', '查找班次', '開始點餐', '抽一位失主'][n - 1] + '</button></article>';
+    $('run').onclick = run
+}
+window.onhashchange = () => {
+    show();
+    scrollTo(0, 0)
+};
+$('apply').onclick = () => {
+    save();
+    show();
+    p.scrollIntoView()
+};
+$('load').onclick = () => {
+    $('text').value = demos[$('scene').selectedIndex];
+    save();
+    show()
+};
+$('reset').onclick = () => {
+    if (confirm('清空課文並重設題目？')) {
+        $('text').value = '';
+        save();
+        show()
+    }
+};
+$('text').oninput = () => {
+    save();
+    o.innerHTML = ''
+};
+$('level').onchange = () => {
+    save();
+    o.innerHTML = ''
+};
+p.oninput = () => o.innerHTML = '';
+
+function dl(u, name) {
+    let a = document.createElement('a');
+    a.href = u;
+    a.download = name;
+    a.click()
+}
+
+function out(arr, controls = '', key = false, map = '') {
+    let txt = arr.join(nl + nl);
+    if (key) {
+        p.hidden = true;
+        document.querySelector('.paper').hidden = true;
+    }
+    o.innerHTML = '<div class="row"><h2>課堂任務</h2><button id="edit" class="muted">修改教材</button><div class="left"><button class="muted" id="copy">複製全文</button><button class="muted" id="txt">TXT</button><button onclick="print()">列印／PDF</button></div></div>' + arr.map((s, i) => '<div class="sheet" ' + (key && i === arr.length - 1 ? 'id="key" hidden' : '') + '>' + (!i ? map : '') + esc(s) + '</div>').join('') + (controls ? '<div class="box">' + controls + '<div id="feedback" role="status"></div></div>' : '') + (key ? '<button id="reveal" class="muted">顯示／收起教師解答</button><p class="info">列印只包含已展開的頁面。複製與 TXT 含解答。</p>' : '');
+    $('edit').onclick = () => {
+        p.hidden = false;
+        document.querySelector('.paper').hidden = false;
+        o.innerHTML = '';
+        p.scrollIntoView()
+    };
+    if (key) $('reveal').onclick = () => $('key').hidden = !$('key').hidden;
+    $('copy').onclick = async () => {
+        try {
+            await navigator.clipboard.writeText(txt);
+            $('copy').textContent = '已複製'
+        } catch {
+            prompt('請複製全文', txt)
+        }
+    };
+    $('txt').onclick = () => {
+        let u = URL.createObjectURL(new Blob(['\ufeff' + txt], {
+            type: 'text/plain;charset=utf-8'
+        }));
+        dl(u, tools[n - 1][1] + '.txt');
+        setTimeout(() => URL.revokeObjectURL(u), 2000)
+    };
+    o.scrollIntoView({
+        block: 'start'
+    })
+}
+
+function warn(s) {
+    o.textContent = s;
+    o.scrollIntoView({
+        block: 'nearest'
+    })
+}
+
+function feedback(s) {
+    $('feedback').textContent = s
+}
+async function run() {
+    let x = v('x'),
+        w = split(x),
+        rows = x.split(/\n+/).map(r => r.trim()).filter(Boolean).map(r => r.split(/[|｜]/).map(t => t.trim())),
+        valid = (cols, min = 2) => rows.length >= min && rows.every(a => a.length === cols && a.every(Boolean)),
+        grade = L() + ' 華語班',
+        hint = easy() ? '搭配具體圖片和短句，每次只下達一個指令。' : '加入澄清、追問及自然口語，鼓勵比較不同說法。',
+        check = '<button id="check">核對答案</button>';
+    if (!w.length) return warn('請先填入教材內容。');
+
+    if (n === 3) {
+        let photo = $('photo').files[0],
+            icon = v('icon') || dict[x],
+            im;
+        if (photo) {
+            try {
+                im = new Image();
+                im.src = URL.createObjectURL(photo);
+                await im.decode();
+                URL.revokeObjectURL(im.src)
+            } catch {
+                return warn('圖片讀取失敗，請換成 JPG 或 PNG。')
+            }
+        }
+        if (!im && !icon) return warn('這個詞請加上自訂圖示，或上傳你自己的圖片。');
+        let ex = lines().find(t => t.includes(x)) || '請用「' + x + '」造句。';
+        out([grade + '　看圖猜詞，說說你在哪裡見過它。', '詞語　' + x + nl + ex], '<canvas width="1000" height="800" id="pic"></canvas><button id="front">下載猜題面 PNG</button><button id="back">下載解答面 PNG</button>', true);
+        let c = $('pic'),
+            b = c.getContext('2d');
+
+        function draw(ans) {
+            b.fillStyle = '#ffdf93';
+            b.fillRect(0, 0, 1000, 800);
+            b.fillStyle = '#fffefa';
+            b.fillRect(40, 40, 920, 530);
+            b.fillStyle = '#163a69';
+            b.textAlign = 'center';
+            if (im) {
+                let z = Math.min(900 / im.width, 510 / im.height);
+                b.drawImage(im, 500 - im.width * z / 2, 305 - im.height * z / 2, im.width * z, im.height * z)
+            } else {
+                b.font = '300px "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif';
+                b.fillText(icon, 500, 412, 875)
+            }
+            b.font = 'bold 82px sans-serif';
+            b.fillText(ans ? x : '猜猜我是誰？', 500, 682, 910);
+            b.font = '34px sans-serif';
+            b.fillText(ans ? ex : '你在哪裡看過我？', 500, 752, 920)
+        }
+        draw(false);
+        for (let id of ['front', 'back']) $(id).onclick = () => {
+            draw(id === 'back');
+            dl(c.toDataURL(), id + '.png')
+        };
+        $('reveal').onclick = () => {
+            $('key').hidden = !$('key').hidden;
+            draw(!$('key').hidden)
+        };
+        return;
+
+    }
+
+}
+show()
+</script></html>
